@@ -37,6 +37,8 @@ Clone this repository, use Node.js 22.16+ or 24+, and run `npm ci` and `npm run 
 
 For checks, run `npm run setup:browser` once and then `npm run check`. The existing Check and publish workflow deploys `public/` to GitHub Pages after checks pass.
 
+In a local browser, both builds displayed $56.00 for two medium tees and $28.00 for one. Both blocked incomplete or invalid entries without saving an order. After reloading, history retained A's reference `ITA-E9F94359-90CF` and B's `ITA-B6848A28-AC21`, each for $56.00. B is the provisional launch choice because it gives unfamiliar gift buyers the artwork context sooner. The classmate's observations and [reviewer retry](https://github.com/aka223-ui/is117-brand-studio-1/issues/3#issuecomment-7397411001) are pending.
+
 ## Original studio setup and instructions
 
 ## Start here
