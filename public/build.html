@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Ita-Tees: wear your fandom out loud. Explore an unofficial Evangelion-inspired white graphic tee student concept."
+    />
+    <title>Ita-Tees — Wear your fandom out loud.</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="checkout.css" />
+    <script src="checkout.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <aside class="starter-notice" aria-label="Concept information">
+      <span
+        ><strong>Unofficial student concept.</strong> Inspired by Evangelion.
+        Demo only; not for sale.</span
+      ><a href="#gift-checklist">Gifting? Start here ↗</a>
+    </aside>
+    <header class="site-header wrap">
+      <a
+        class="brand-link"
+        href="index.html"
+        aria-label="Ita-Tees storefront home"
+        ><img
+          class="wordmark"
+          src="assets/ita-wordmark.svg"
+          alt="Ita-Tees mechanical wordmark"
+          width="175"
+          height="31"
+      /></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Shop</a>
+        <a class="nav-link" href="styleguide.html">Style guide</a>
+        <a class="nav-link" href="studio.html"
+          >Studio <span aria-hidden="true">↗</span></a
+        >
+      </nav>
+      <a class="bag-link" href="#order-history">Order history</a>
+    </header>
+
+    <main id="main" class="wrap checkout-main">
+      <h1>Wear your fandom out loud.</h1>
+      <div id="product-flow" class="checkout-flow">
+        <div class="product-visual">
+          <div class="visual-label">
+            <span>001 / Unit-01 blueprint</span><span>Ita-Tees</span>
+          </div>
+          <img
+            class="shirt-image"
+            src="assets/mecha-shirt.svg"
+            alt="White T-shirt with a simplified Unit-01 blueprint and Evangelion-related background text"
+            width="800"
+            height="880"
+            fetchpriority="high"
+          />
+          <div class="image-caption">
+            <span>Original artwork / white tee concept</span
+            ><span aria-hidden="true">↙</span>
+          </div>
+        </div>
+        <section id="product-context" aria-labelledby="product-context-title">
+          <h2 id="product-context-title">Unit-01 blueprint tee</h2>
+          <p>
+            A white tee with a simplified blueprint drawing of Unit-01, a giant
+            humanoid machine from Neon Genesis Evangelion. It’s a design for
+            someone who likes the series or bold mecha artwork.
+          </p>
+          <p><a href="#gift-checklist">Open the free gift checklist</a></p>
+        </section>
+      </div>
+      <section class="checkout-panel" aria-labelledby="checkout-title">
+        <h2 id="checkout-title">Demo checkout</h2>
+        <p>
+          Use a fake email such as demo@example.test. No payment or shipping.
+        </p>
+        <form id="checkout-form" class="checkout-form" novalidate>
+          <label for="size">Size</label>
+          <select
+            id="size"
+            name="size"
+            aria-describedby="checkout-error"
+            required
+          >
+            <option value="">Choose a size</option>
+          </select>
+          <label for="quantity">Quantity (1–5)</label>
+          <input
+            id="quantity"
+            name="quantity"
+            type="number"
+            inputmode="numeric"
+            min="1"
+            max="5"
+            step="1"
+            value="1"
+            aria-describedby="checkout-error"
+            required
+          />
+          <label for="email">Fake email</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="off"
+            aria-describedby="checkout-error"
+            required
+          />
+          <h3>Order review</h3>
+          <p id="order-items" aria-live="polite"></p>
+          <dl class="checkout-totals">
+            <div>
+              <dt>Unit price</dt>
+              <dd id="unit-price"></dd>
+            </div>
+            <div>
+              <dt>Demo shipping</dt>
+              <dd>$0.00</dd>
+            </div>
+            <div>
+              <dt>Demo tax</dt>
+              <dd>$0.00</dd>
+            </div>
+            <div>
+              <dt>Total</dt>
+              <dd id="order-total" aria-live="polite"></dd>
+            </div>
+          </dl>
+          <p id="checkout-error" class="field-error" role="alert"></p>
+          <button class="button button-primary" type="submit">
+            Place demo order — no payment
+          </button>
+        </form>
+        <p id="receipt" role="status"></p>
+      </section>
+      <section
+        class="checkout-panel"
+        aria-labelledby="history-title"
+        id="order-history"
+      >
+        <h2 id="history-title">Order history</h2>
+        <p>Demo orders are stored in this browser. The email is discarded.</p>
+        <ul id="history-list"></ul>
+        <p id="history-status" role="status"></p>
+      </section>
+      <section
+        id="gift-checklist"
+        class="checklist wrap"
+        aria-labelledby="gift-title"
+      >
+        <p class="eyebrow">Free guide / no signup</p>
+        <h2 id="gift-title">Good gift. No lore exam.</h2>
+        <p>
+          You do not need to know every episode to choose thoughtfully. Start
+          with what your person loves.
+        </p>
+        <ul>
+          <li>
+            <strong>Check the show.</strong> Ask whether Evangelion is one of
+            their favorites; anime fans have different tastes.
+          </li>
+          <li>
+            <strong>Check the artwork.</strong> Show them the graphic, or ask
+            whether they prefer bold mecha designs or something understated.
+          </li>
+          <li>
+            <strong>Check the size.</strong> Confirm their preferred size. Demo
+            sizes are S–XL; garment measurements and fit information are not
+            supplied.
+          </li>
+          <li>
+            <strong>Check before buying.</strong> This is an unofficial student
+            prototype, not a store. For an actual purchase, check the seller’s
+            product details, delivery dates, and return terms.
+          </li>
+        </ul>
+        <p>
+          Keep this checklist handy for a future gift. No account or email
+          needed.
+        </p>
+      </section>
+      <section class="starter-next wrap" aria-labelledby="next-title">
+        <p class="eyebrow">Our starting point / shared enthusiasm</p>
+        <h2 id="next-title">From your ride.<br />To your rotation.</h2>
+        <div>
+          <p>
+            Ita-Tees takes its name from itasha, the practice of decorating cars
+            with anime graphics. We bring that spirit of visible self-expression
+            to a white tee concept: wear the art you love and let your interests
+            start a conversation.
+          </p>
+          <p>
+            You might know the whole story, or be choosing for someone who does.
+            You are welcome here.
+          </p>
+          <a class="button button-secondary" href="#gift-checklist"
+            >Use the gift checklist <span aria-hidden="true">↗</span></a
+          >
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer wrap">
+      <p>Ita-Tees <span class="footer-separator"> / </span> Student concept</p>
+      <p class="footer-tagline">Fictional product. Real design decisions.</p>
+      <a href="research.html#build-ab">Research &amp; project record</a>
+      <a href="https://github.com/aka223-ui/is117-brand-studio-1#readme"
+        >Project README <span aria-hidden="true">↗</span></a
+      >
+    </footer>
+  </body>
+</html>

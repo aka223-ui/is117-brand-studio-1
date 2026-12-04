@@ -27,6 +27,16 @@ The free gift checklist applies reciprocity; the itasha-inspired story applies u
 
 The learner selected explanation-first for unfamiliar buyers. The plan compares two flows and specifies five stories, simulated checkout and local SQLite save/reopen checks. This is a documentation checkpoint: checkout/SQLite implementation and today's classmate review are pending. The current public prototype is a temporary demo bag, not a working SQLite shop.
 
+## Build A/B
+
+- [Build A/B project record](https://aka223-ui.github.io/is117-brand-studio-1/research.html#build-ab)
+- [A — artwork first](https://aka223-ui.github.io/is117-brand-studio-1/build.html?v=a)
+- [B — explanation first](https://aka223-ui.github.io/is117-brand-studio-1/build.html?v=b)
+
+Clone this repository, use Node.js 22.16+ or 24+, and run `npm ci` and `npm run preview`. Open `http://127.0.0.1:5173/build.html?v=a` or `http://127.0.0.1:5173/build.html?v=b`. Both versions live in `public/build.html`, `public/checkout.js`, and `public/checkout.css`. They use browser storage; their demo orders belong to that browser and site. Use made-up addresses ending in `.test`.
+
+For checks, run `npm run setup:browser` once and then `npm run check`. The existing Check and publish workflow deploys `public/` to GitHub Pages after checks pass.
+
 ## Original studio setup and instructions
 
 ## Start here

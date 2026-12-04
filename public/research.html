@@ -49,7 +49,7 @@
         ><a href="#positions">Positions</a><a href="#audience">Audience</a
         ><a href="#brand">Brand</a><a href="#decisions">Decisions</a
         ><a href="#review">Peer review</a><a href="#checks">Checks</a
-        ><a href="#plan">Plan</a>
+        ><a href="#plan">Plan</a><a href="#build-ab">Build A/B</a>
       </nav>
       <div class="research-body">
         <section id="question" class="research-section">
@@ -715,6 +715,69 @@
             unavailable; the supported setup command failed downloading a valid
             archive. No new browser, human, checkout or SQLite pass is claimed.
             CI will run the repository checks on the pull request.
+          </p>
+        </section>
+
+        <section id="build-ab" class="research-section">
+          <h2>Build A/B</h2>
+          <ul>
+            <li><a href="build.html?v=a">Build A — artwork first</a></li>
+            <li><a href="build.html?v=b">Build B — explanation first</a></li>
+            <li>
+              <a
+                href="https://github.com/aka223-ui/is117-brand-studio-1#build-ab"
+                >Repository and setup</a
+              >
+            </li>
+          </ul>
+          <p>
+            Both versions share one page, one checkout script, the approved art
+            and brand, the free checklist, and the fictional $28 Unit-01 tee. A
+            puts the artwork first. B puts the plain-language description and
+            checklist first. Both use the same sizing, quantity, and checkout.
+          </p>
+          <h3>Purchase and validation checks</h3>
+          <p>
+            Test both versions with size M, quantity 2, and demo@example.test.
+            Expect $56.00 with zero demo shipping and tax. Change the quantity
+            to 1 and expect $28.00. Try submitting without a size, with quantity
+            0, 6 or 1.5, and with an invalid email. Expect an error without a
+            saved order. After a valid submission, copy the receipt reference
+            and total, reload in the same browser, and check Order history.
+          </p>
+          <p id="build-check-results">
+            Formatting, lint, and all seven existing server tests passed
+            locally. Browser and live publication checks are pending.
+          </p>
+          <p>
+            The current checkpoint calls for browser storage on GitHub Pages.
+            Browser history stores the order reference, variant, size, quantity
+            and total. The checkout discards the fake email. The earlier local
+            SQLite plan remains deferred.
+          </p>
+          <h3>Peer feedback and launch choice</h3>
+          <p>
+            Adopted the feedback in
+            <a href="https://github.com/aka223-ui/is117-brand-studio-1/issues/3"
+              >issue #3</a
+            >. Both builds explain what Unit-01 depicts in ordinary language so
+            gift buyers can judge whether it suits the recipient. The approved
+            art stays in both. Test the placement through the A/B comparison.
+          </p>
+          <p id="build-peer-status">
+            Classmate A/B test and reviewer retry are pending. No hesitation or
+            human preference has been recorded.
+          </p>
+          <p>
+            Provisional launch choice: B. The existing plan favors giving an
+            unfamiliar gift buyer enough context to recognize the design before
+            asking them to choose a size. The tradeoff is extra scrolling before
+            a returning fan reaches the artwork.
+          </p>
+          <p>
+            AI reused the earlier build and plan, implemented the shared
+            checkout, and prepared the browser checks. The classmate's
+            observations and the learner's explanation are separate evidence.
           </p>
         </section>
       </div>
