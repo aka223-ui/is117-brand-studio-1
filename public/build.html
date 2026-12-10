@@ -74,10 +74,15 @@
           <p><a href="#gift-checklist">Open the free gift checklist</a></p>
         </section>
       </div>
-      <section class="checkout-panel" aria-labelledby="checkout-title">
+      <section
+        class="checkout-panel"
+        id="checkout"
+        aria-labelledby="checkout-title"
+      >
         <h2 id="checkout-title">Demo checkout</h2>
         <p>
-          Use a fake email such as demo@example.test. No payment or shipping.
+          Use made-up shipping details and a .test email address. This demo does
+          not charge you or ship anything.
         </p>
         <form id="checkout-form" class="checkout-form" novalidate>
           <label for="size">Size</label>
@@ -111,6 +116,100 @@
             aria-describedby="checkout-error"
             required
           />
+          <fieldset class="shipping-fields" aria-describedby="shipping-help">
+            <legend>Shipping information</legend>
+            <p id="shipping-help">
+              Use a fictional address or fill in a sample. The address is
+              discarded when the order is saved.
+            </p>
+            <button
+              class="button button-secondary"
+              id="sample-shipping"
+              type="button"
+              disabled
+            >
+              Use sample address
+            </button>
+            <label for="recipient">Recipient name</label>
+            <input
+              id="recipient"
+              type="text"
+              autocomplete="off"
+              maxlength="120"
+              aria-describedby="shipping-help checkout-error"
+              required
+              data-sample="Demo Customer"
+            />
+            <label for="street">Street address</label>
+            <input
+              id="street"
+              type="text"
+              autocomplete="off"
+              maxlength="120"
+              aria-describedby="shipping-help checkout-error"
+              required
+              data-sample="123 Demo Lane"
+            />
+            <label for="address-line-2">Apartment or unit (optional)</label>
+            <input
+              id="address-line-2"
+              type="text"
+              autocomplete="off"
+              maxlength="120"
+              aria-describedby="shipping-help checkout-error"
+            />
+            <label for="city">City</label>
+            <input
+              id="city"
+              type="text"
+              autocomplete="off"
+              maxlength="120"
+              aria-describedby="shipping-help checkout-error"
+              required
+              data-sample="Example City"
+            />
+            <label for="region"
+              >State, province, or region (if applicable)</label
+            >
+            <input
+              id="region"
+              type="text"
+              autocomplete="off"
+              maxlength="120"
+              aria-describedby="shipping-help checkout-error"
+              data-sample="Example Region"
+            />
+            <label for="postal">Postal code (if applicable)</label>
+            <input
+              id="postal"
+              type="text"
+              autocomplete="off"
+              maxlength="120"
+              aria-describedby="shipping-help checkout-error"
+              data-sample="00000"
+            />
+            <label for="country">Country</label>
+            <input
+              id="country"
+              type="text"
+              autocomplete="off"
+              maxlength="120"
+              aria-describedby="shipping-help checkout-error"
+              required
+              data-sample="United States"
+            />
+          </fieldset>
+          <fieldset class="keychain-offer">
+            <legend>Free keychain</legend>
+            <p>
+              A purple-and-lime Ita-Tees tag inspired by the storefront’s
+              mechanical wordmark. Add one to your demo order for $0.00.
+            </p>
+            <label
+              ><input id="free-keychain" type="checkbox" /> Add a free Ita-Tees
+              keychain</label
+            >
+          </fieldset>
           <h3>Order review</h3>
           <p id="order-items" aria-live="polite"></p>
           <dl class="checkout-totals">
@@ -126,13 +225,22 @@
               <dt>Demo tax</dt>
               <dd>$0.00</dd>
             </div>
+            <div id="keychain-line" hidden>
+              <dt>Ita-Tees keychain</dt>
+              <dd>$0.00</dd>
+            </div>
             <div>
               <dt>Total</dt>
               <dd id="order-total" aria-live="polite"></dd>
             </div>
           </dl>
           <p id="checkout-error" class="field-error" role="alert"></p>
-          <button class="button button-primary" type="submit">
+          <button
+            class="button button-primary"
+            id="place-order"
+            type="submit"
+            disabled
+          >
             Place demo order — no payment
           </button>
         </form>
@@ -144,7 +252,10 @@
         id="order-history"
       >
         <h2 id="history-title">Order history</h2>
-        <p>Demo orders are stored in this browser. The email is discarded.</p>
+        <p>
+          Demo orders are stored in this browser. Email and shipping details are
+          discarded.
+        </p>
         <ul id="history-list"></ul>
         <p id="history-status" role="status"></p>
       </section>
