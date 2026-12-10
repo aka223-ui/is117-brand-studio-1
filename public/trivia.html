@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Test your anime knowledge with five spoiler-light questions from Ita-Tees."
+    />
+    <title>Anime Trivia — Ita-Tees</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .trivia {
+        max-width: 53rem;
+        padding-block: 2rem 4rem;
+      }
+      .trivia h1 {
+        font-size: clamp(2.65rem, 9vw, 6rem);
+      }
+      .trivia-intro {
+        margin-block: 1rem 2rem;
+      }
+      .trivia fieldset {
+        min-inline-size: 0;
+        margin: 0 0 1.75rem;
+        padding: 1rem;
+        background: var(--color-soft);
+        border: 2px solid var(--color-ink);
+        box-shadow: 5px 5px 0 var(--color-purple);
+      }
+      .trivia legend {
+        max-width: 100%;
+        padding-inline: 0.5rem;
+        background: var(--color-accent);
+        border: 2px solid var(--color-ink);
+        color: var(--color-ink);
+        font-family: var(--font-mono);
+        font-weight: 700;
+      }
+      .trivia-question {
+        font-size: 1.15rem;
+        font-weight: 700;
+      }
+      .trivia label {
+        display: flex;
+        align-items: baseline;
+        gap: 0.6rem;
+        padding: 0.55rem;
+        cursor: pointer;
+      }
+      .trivia label:has(input:checked) {
+        background: var(--color-paper);
+      }
+      .trivia input {
+        accent-color: var(--color-ink);
+      }
+      .trivia-feedback {
+        margin-block-start: 0.6rem;
+        padding: 0.75rem;
+        background: var(--color-white);
+        border-inline-start: 4px solid var(--color-purple);
+      }
+      .trivia-actions {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+      }
+      .trivia-score {
+        margin-block: 1rem;
+        font-weight: 700;
+      }
+    </style>
+    <script src="trivia.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header wrap">
+      <a
+        class="brand-link"
+        href="index.html"
+        aria-label="Ita-Tees storefront home"
+        ><img
+          class="wordmark"
+          src="assets/ita-wordmark.svg"
+          alt="Ita-Tees"
+          width="175"
+          height="31"
+      /></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Shop</a>
+        <a class="nav-link" href="styleguide.html">Style guide</a>
+        <a class="nav-link" href="trivia.html" aria-current="page">Trivia</a>
+      </nav>
+    </header>
+    <main id="main" class="wrap trivia">
+      <h1>Anime trivia</h1>
+      <p class="trivia-intro">
+        From the Unit-01 cockpit to a spirit-world bathhouse, see how many
+        details you remember. Five questions, no major spoilers.
+      </p>
+      <noscript
+        ><p>
+          Enable JavaScript to check your answers and see your score.
+        </p></noscript
+      >
+      <form id="trivia-quiz">
+        <fieldset data-answer="1">
+          <legend>1. Neon Genesis Evangelion</legend>
+          <p class="trivia-question">
+            Who pilots the purple-and-green Eva that inspired the Ita-Tees
+            design?
+          </p>
+          <label
+            ><input type="radio" name="question-1" value="0" required />Rei
+            Ayanami</label
+          >
+          <label
+            ><input type="radio" name="question-1" value="1" required />Shinji
+            Ikari</label
+          >
+          <label
+            ><input type="radio" name="question-1" value="2" required />Asuka
+            Langley Soryu</label
+          >
+          <div class="trivia-feedback" hidden>
+            <p>
+              <strong></strong> Shinji pilots Unit-01. Rei is associated with
+              Unit-00 and Asuka with Unit-02.
+            </p>
+          </div>
+        </fieldset>
+        <fieldset data-answer="0">
+          <legend>2. Kiki’s Delivery Service</legend>
+          <p class="trivia-question">
+            Which companion joins Kiki when she leaves home to train as a witch?
+          </p>
+          <label
+            ><input type="radio" name="question-2" value="0" required />A
+            talking black cat</label
+          >
+          <label
+            ><input type="radio" name="question-2" value="1" required />A fox
+            squirrel</label
+          >
+          <label
+            ><input type="radio" name="question-2" value="2" required />A small
+            white dragon</label
+          >
+          <div class="trivia-feedback" hidden>
+            <p>
+              <strong></strong> The black cat is Jiji. He travels with Kiki to
+              the seaside town where she starts her delivery service.
+            </p>
+            <a href="https://gkids.com/films/kikis-delivery-service/"
+              >Film notes from GKIDS</a
+            >
+          </div>
+        </fieldset>
+        <fieldset data-answer="2">
+          <legend>3. Spirited Away</legend>
+          <p class="trivia-question">
+            Where does Chihiro find work after crossing into the spirit world?
+          </p>
+          <label
+            ><input type="radio" name="question-3" value="0" required />A
+            floating market</label
+          >
+          <label
+            ><input type="radio" name="question-3" value="1" required />A
+            railway café</label
+          >
+          <label
+            ><input type="radio" name="question-3" value="2" required />A
+            bathhouse</label
+          >
+          <div class="trivia-feedback" hidden>
+            <p>
+              <strong></strong> Yubaba runs a bathhouse that serves spirits.
+              Chihiro takes a job there as she searches for a way home.
+            </p>
+            <a href="https://gkids.com/films/spirited-away/"
+              >Film notes from GKIDS</a
+            >
+          </div>
+        </fieldset>
+        <fieldset data-answer="0">
+          <legend>4. Ponyo</legend>
+          <p class="trivia-question">
+            What kind of creature does Sōsuke rescue at the start of the film?
+          </p>
+          <label
+            ><input type="radio" name="question-4" value="0" required />A
+            goldfish</label
+          >
+          <label
+            ><input type="radio" name="question-4" value="1" required />A sea
+            turtle</label
+          >
+          <label
+            ><input type="radio" name="question-4" value="2" required />A hermit
+            crab</label
+          >
+          <div class="trivia-feedback" hidden>
+            <p>
+              <strong></strong> Ponyo starts out as a goldfish who dreams of
+              becoming human.
+            </p>
+            <a href="https://gkids.com/films/ponyo/">Film notes from GKIDS</a>
+          </div>
+        </fieldset>
+        <fieldset data-answer="1">
+          <legend>5. The Cat Returns</legend>
+          <p class="trivia-question">
+            What is the cat Haru rescues carrying when she first sees him?
+          </p>
+          <label
+            ><input type="radio" name="question-5" value="0" required />A
+            letter</label
+          >
+          <label
+            ><input type="radio" name="question-5" value="1" required />A small
+            gift box</label
+          >
+          <label
+            ><input type="radio" name="question-5" value="2" required />A
+            fish</label
+          >
+          <div class="trivia-feedback" hidden>
+            <p>
+              <strong></strong> The cat drops a small gift box in the road. Haru
+              rushes in to save him from an oncoming truck.
+            </p>
+            <a href="https://gkids.com/films/the-cat-returns/"
+              >Film notes from GKIDS</a
+            >
+          </div>
+        </fieldset>
+        <div class="trivia-actions">
+          <button class="button button-primary" type="submit">
+            Check answers
+          </button>
+          <button class="button" type="reset">Start over</button>
+        </div>
+        <p
+          id="trivia-score"
+          class="trivia-score"
+          role="status"
+          tabindex="-1"
+        ></p>
+      </form>
+    </main>
+    <footer class="site-footer wrap">
+      <p>Ita-Tees / Unofficial student concept</p>
+      <a href="index.html">Back to the shop</a>
+    </footer>
+  </body>
+</html>
