@@ -20,6 +20,10 @@
   const size = get("size");
   const quantity = get("quantity");
   const email = get("email");
+  const shippingFields = get("recipient").closest("fieldset");
+  const shippingInputs = [...shippingFields.querySelectorAll("input")];
+  const sampleButton = get("sample-shipping");
+  const keychain = get("free-keychain");
   const error = get("checkout-error");
   const receipt = get("receipt");
   const history = get("history-list");
@@ -35,7 +39,7 @@
   const itemLabel = (order) =>
     `${product.name} · Size ${order.size} · Quantity ${order.quantity}`;
   const receiptLabel = (order) =>
-    `${order.reference} · ${itemLabel(order)} · ${money(order.total)}`;
+    `${order.reference} · ${itemLabel(order)} · ${money(order.total)}${order.keychain ? " · Free Ita-Tees keychain" : ""}`;
 
   product.sizes.forEach((label) => {
     const option = document.createElement("option");
@@ -69,6 +73,7 @@
   function renderReview() {
     const count = quantity.valueAsNumber;
     const eligible = validQuantity(count);
+    get("keychain-line").hidden = !keychain.checked;
     get("order-items").textContent =
       `${product.name} · Size ${size.value || "—"} · Quantity ${eligible ? count : "—"}`;
     get("order-total").textContent = eligible
@@ -88,6 +93,14 @@
     event.target.removeAttribute("aria-invalid");
     error.textContent = "";
     renderReview();
+  });
+
+  sampleButton.addEventListener("click", () => {
+    for (const field of shippingInputs) {
+      field.value = field.dataset.sample ?? "";
+      field.removeAttribute("aria-invalid");
+    }
+    error.textContent = "";
   });
 
   form.addEventListener("submit", (event) => {
@@ -110,12 +123,24 @@
       return;
     }
 
+    const missing = shippingInputs.find(
+      (field) => field.required && !field.value.trim(),
+    );
+    if (missing) {
+      report(
+        missing,
+        `Enter a sample value for ${missing.labels[0].textContent.toLowerCase()}.`,
+      );
+      return;
+    }
+
     const order = {
       reference: `ITA-${window.crypto.randomUUID().slice(0, 13).toUpperCase()}`,
       variant,
       size: size.value,
       quantity: count,
       total: count * product.price,
+      keychain: keychain.checked,
     };
     try {
       const orders = readOrders();
@@ -135,6 +160,8 @@
     renderHistory();
   });
 
+  sampleButton.disabled = false;
+  get("place-order").disabled = false;
   renderReview();
   renderHistory();
 })();

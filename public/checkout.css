@@ -32,7 +32,7 @@
   max-width: 32rem;
 }
 
-.checkout-form input,
+.checkout-form input:not([type="checkbox"]),
 .checkout-form select {
   width: 100%;
   border: 1px solid var(--color-ink);
@@ -62,4 +62,36 @@
 .checkout-panel [role="alert"]:empty,
 .checkout-panel [role="status"]:empty {
   margin: 0;
+}
+
+.shipping-fields,
+.keychain-offer {
+  display: grid;
+  gap: 0.5rem;
+  min-inline-size: 0;
+  margin: 0.75rem 0;
+  padding: 0.75rem;
+  border: 1px solid var(--color-ink);
+}
+
+.checkout-form legend {
+  padding-inline: 0.4rem;
+  font-weight: 700;
+}
+
+.shipping-fields button {
+  justify-self: start;
+  margin-bottom: 0.5rem;
+}
+
+.keychain-offer {
+  background: var(--color-paper);
+  border-inline-start: 0.35rem solid var(--color-purple);
+}
+
+.keychain-offer label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-weight: 700;
 }
