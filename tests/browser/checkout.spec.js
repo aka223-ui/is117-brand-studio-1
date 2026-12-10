@@ -64,12 +64,33 @@ for (const variant of ["a", "b"]) {
 
     await email.fill("demo@example.test");
     await submit.click();
+    await expect(error).toHaveText("Enter a sample value for recipient name.");
+    await expect(page.getByLabel("Recipient name")).toBeFocused();
+    await expect(history).toHaveCount(0);
+
+    await page.getByRole("button", { name: "Use sample address" }).click();
+    await expect(page.getByLabel("Street address")).toHaveValue(
+      "123 Demo Lane",
+    );
+    const keychain = page.getByRole("checkbox", {
+      name: "Add a free Ita-Tees keychain",
+    });
+    await expect(keychain).not.toBeChecked();
+    await expect(page.locator("#keychain-line")).toBeHidden();
+    if (variant === "b") {
+      await keychain.check();
+      await expect(page.locator("#keychain-line")).toContainText("$0.00");
+      await expect(total).toHaveText("$56.00");
+    }
+    await submit.click();
     const receipt = page.locator("#receipt");
     await expect(receipt).toContainText("Size M · Quantity 2 · $56.00");
     const reference = (await receipt.innerText()).match(
       /ITA-[A-F0-9]{8}-[A-F0-9]{4}/,
     )?.[0];
     expect(reference).toBeTruthy();
+    await expect(keychain).not.toBeChecked();
+    await expect(page.getByLabel("Street address")).toHaveValue("");
     await expect(history).toHaveCount(1);
     await page.reload();
     await expect(history).toHaveCount(1);
@@ -77,6 +98,17 @@ for (const variant of ["a", "b"]) {
       `${reference} · White Unit-01 tee · Size M · Quantity 2 · $56.00`,
     );
     await expect(history.first()).not.toContainText("demo@example.test");
+    if (variant === "b") {
+      await expect(history.first()).toContainText("Free Ita-Tees keychain");
+    } else {
+      await expect(history.first()).not.toContainText("keychain");
+    }
+    const stored = await page.evaluate(() =>
+      localStorage.getItem("ita-tees.checkout.v1"),
+    );
+    expect(stored).not.toContain("123 Demo Lane");
+    expect(stored).not.toContain("Demo Customer");
+    expect(stored).not.toContain("demo@example.test");
     console.log(
       `Build ${variant.toUpperCase()} saved and reloaded ${reference} for $56.00`,
     );
